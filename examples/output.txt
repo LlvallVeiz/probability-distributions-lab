@@ -1,0 +1,35 @@
+probability-distributions-lab -- analytic vs empirical moments
+seed=42  samples per distribution=20000
+
+distribution               mean (exact) mean (sample)  var (exact) var (sample)
+-------------------------------------------------------------------------------
+Bernoulli(p=0.3)               0.300000      0.297200     0.210000     0.208872
+Binomial(n=10, p=0.5)          5.000000      5.004350     2.500000     2.503731
+Poisson(lam=3)                 3.000000      2.998250     3.000000     3.004247
+Uniform(2, 5)                  3.500000      3.504102     0.750000     0.750486
+Normal(mu=1, sigma=2)          1.000000      0.988650     4.000000     3.987685
+Exponential(rate=2)            0.500000      0.501304     0.250000     0.247438
+Beta(alpha=2, beta=5)          0.285714      0.287872     0.025510     0.025627
+
+headline values (hand-checkable):
+  Binomial(10, 0.5) P(X=5) = 0.24609375   (252/1024 = 0.24609375)
+  Poisson(3) P(X=2)        = 0.22404181   (e^-3 * 9/2)
+  Normal(0, 1) pdf(0)      = 0.39894228   (1/sqrt(2pi))
+  Normal(0, 1) cdf(1)      = 0.84134475
+  Beta(2, 5) pdf(0.5)      = 0.93750000   (30*x*(1-x)^4)
+  Binomial(1000, 0.5) log P(X=500) = -3.679919  (factorials would overflow; lgamma does not)
+
+entropy / KL (nats):
+  H(fair coin)             = 0.69314718   (ln 2)
+  H(Bernoulli(0.3))        = 0.61086430
+  h(Normal(0, 1))          = 1.41893853   (0.5 ln(2 pi e))
+  KL(p || p)               = 0.00000000
+  KL([.5,.5] || [.25,.75]) = 0.14384104
+  KL(N(0,1) || N(1,1))     = 0.50000000   (= 1/2)
+
+law of large numbers -- Normal(1, 2) sample mean, one seeded stream:
+  n=    10  mean=1.570574  |error|=0.570574   (sigma/sqrt(n) = 0.632456)
+  n=   100  mean=0.770635  |error|=0.229365   (sigma/sqrt(n) = 0.200000)
+  n=  1000  mean=0.956064  |error|=0.043936   (sigma/sqrt(n) = 0.063246)
+  n= 10000  mean=1.006139  |error|=0.006139   (sigma/sqrt(n) = 0.020000)
+  n=100000  mean=1.002945  |error|=0.002945   (sigma/sqrt(n) = 0.006325)

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probability-distributions-lab"
+version = "0.1.0"
+description = "Bernoulli, Binomial, Poisson, Uniform, Normal, Exponential and Beta distributions from first principles (Python stdlib only): pdf/pmf, log-pdf, cdf, moments, entropy, KL divergence, seeded sampling."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+probability-distributions-lab = "probability_distributions_lab.cli:main"
+
+[tool.setuptools]
+packages = ["probability_distributions_lab"]
